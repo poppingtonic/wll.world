@@ -37,12 +37,48 @@
         position: absolute;
         display: block;
         border-radius: 0.35rem;
+        cursor: pointer;
       }
 
       .hotspot:focus-visible {
-        outline: 3px solid #fff;
-        outline-offset: 2px;
-        box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.45);
+        outline: none;
+      }
+
+      .zine-border-hover::before,
+      .zine-border-hover::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        opacity: 0;
+        transition:
+          opacity 140ms ease,
+          transform 140ms ease;
+      }
+
+      .zine-border-hover::before {
+        inset: -0.55rem -0.75rem;
+        border: 2px solid rgba(17, 25, 24, 0.74);
+        border-radius: 48% 52% 55% 45% / 42% 50% 50% 58%;
+        background: rgba(255, 245, 191, 0.24);
+        box-shadow:
+          0 0 0 0.2rem rgba(247, 70, 104, 0.14),
+          inset 0 0 0 0.12rem rgba(255, 255, 255, 0.34);
+        transform: rotate(-1.4deg) scale(0.98);
+      }
+
+      .zine-border-hover::after {
+        inset: -0.25rem -0.45rem;
+        border: 1.5px dashed rgba(39, 71, 133, 0.7);
+        border-radius: 45% 55% 50% 50% / 55% 42% 58% 45%;
+        transform: rotate(1.6deg) scale(1.02);
+      }
+
+      .zine-border-hover:hover::before,
+      .zine-border-hover:hover::after,
+      .zine-border-hover:focus-visible::before,
+      .zine-border-hover:focus-visible::after {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
       }
 
       .youtube {
@@ -81,7 +117,7 @@
       <span class="sr-only">You are not ded.</span>
       <span class="sr-only">BUT.</span>
       <a
-        class="hotspot youtube"
+        class="hotspot youtube zine-border-hover"
         href="https://www.youtube.com/watch?v=HtZOIQOkQbc"
         target="_blank"
         rel="noopener noreferrer"
@@ -91,14 +127,17 @@
       </a>
 
       <a
-        class="hotspot instagram"
+        class="hotspot instagram zine-border-hover"
         href="https://www.instagram.com/wll_the_worldsloudestlibrary"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Is this our instagram?"
       >
-        <span class="sr-only">Is this our instagram?</span>
-      </a>
+
+      <span class="sr-only">Is this our instagram?</span>
+      <span class="hotspot-text" style="display:block; color: black; text-decoration: underline; margin-top: 52px;">Click above, idiot.</span>
+
+    </a>
     </main>
   </body>
 </html>
